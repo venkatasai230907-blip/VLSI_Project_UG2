@@ -1,0 +1,54 @@
+* DFF setup-time demonstration: three copies of the flip-flop, identical except for when D changes
+* (each copy has its own clock buffer so all three see the same clock edge)
+.include ../lib/180nm.tech
+.include ../lib/cells.lib
+VDD vdd 0 1.8
+* clock: rising edges at 1 ns and 2 ns (50 % points of the source), 50 ps slew
+Vclk rclk 0 PULSE(0 1.8 9.7500e-10 5e-11 5e-11 0.5n 1n)
+* copy 0: D falls ~295 ps before the clock edge (safe)
+Xc0a rclk c0a vdd 0 inv_x2
+Xc0b c0a clk0 vdd 0 inv_x4
+Vd0 rd0 0 PWL(0 1.8 1.6750e-09 1.8 1.7250e-09 0)
+Xa0 rd0 d0a vdd 0 inv_x1
+Xd0 d0a d0 vdd 0 inv_x2
+X0 d0 clk0 q0 vdd 0 dff
+* load on Q: a 20L/10L inverter and a NAND2 input, like the CLA input it drives
+Xl0 q0 l0 vdd 0 inv_x2
+Xm0 q0 l0 m0 vdd 0 nand2_x1
+.meas tran setup_gap0 TRIG v(d0) VAL=0.9 FALL=1 TARG v(clk0) VAL=0.9 RISE=2
+.meas tran tcq0 TRIG v(clk0) VAL=0.9 RISE=2 TARG v(q0) VAL=0.9 FALL=1
+.meas tran q_final0 FIND v(q0) AT=2.9n
+* copy 1: D falls ~79 ps before the edge = setup limit
+Xc1a rclk c1a vdd 0 inv_x2
+Xc1b c1a clk1 vdd 0 inv_x4
+Vd1 rd1 0 PWL(0 1.8 1.8900e-09 1.8 1.9400e-09 0)
+Xa1 rd1 d1a vdd 0 inv_x1
+Xd1 d1a d1 vdd 0 inv_x2
+X1 d1 clk1 q1 vdd 0 dff
+* load on Q: a 20L/10L inverter and a NAND2 input, like the CLA input it drives
+Xl1 q1 l1 vdd 0 inv_x2
+Xm1 q1 l1 m1 vdd 0 nand2_x1
+.meas tran setup_gap1 TRIG v(d1) VAL=0.9 FALL=1 TARG v(clk1) VAL=0.9 RISE=2
+.meas tran tcq1 TRIG v(clk1) VAL=0.9 RISE=2 TARG v(q1) VAL=0.9 FALL=1
+.meas tran q_final1 FIND v(q1) AT=2.9n
+* copy 2: D falls ~40 ps before the edge (too late)
+Xc2a rclk c2a vdd 0 inv_x2
+Xc2b c2a clk2 vdd 0 inv_x4
+Vd2 rd2 0 PWL(0 1.8 1.9350e-09 1.8 1.9850e-09 0)
+Xa2 rd2 d2a vdd 0 inv_x1
+Xd2 d2a d2 vdd 0 inv_x2
+X2 d2 clk2 q2 vdd 0 dff
+* load on Q: a 20L/10L inverter and a NAND2 input, like the CLA input it drives
+Xl2 q2 l2 vdd 0 inv_x2
+Xm2 q2 l2 m2 vdd 0 nand2_x1
+.meas tran setup_gap2 TRIG v(d2) VAL=0.9 FALL=1 TARG v(clk2) VAL=0.9 RISE=2
+.meas tran tcq2 TRIG v(clk2) VAL=0.9 RISE=2 TARG v(q2) VAL=0.9 FALL=1
+.meas tran q_final2 FIND v(q2) AT=2.9n
+.tran 1p 3.2n
+.control
+run
+echo D falls before the 2 ns clock edge; Q must fall to 0 (q_final ~ 0 V)
+echo copy 0: D early (safe)   copy 1: D at the setup limit (tcq ~10% slower)   copy 2: D too late (Q stays 1 = FAIL)
+plot v(clk0)+6 v(d0)+4 v(q0)+4 v(d1)+2 v(q1)+2 v(d2) v(q2) xlimit 1.6n 2.6n title CVSaiJaswanth-2025102022-Q1-4-setup
+.endc
+.end

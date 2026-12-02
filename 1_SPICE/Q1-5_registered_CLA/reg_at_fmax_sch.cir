@@ -1,0 +1,48 @@
+* registered 4-bit adder, T = 780.9 ps
+.include ../lib/180nm.tech
+.include ../lib/cells.lib
+.include ../lib/cla4.sub
+
+VDDA vdda 0 1.8
+VDDF vddf 0 1.8
+VDDL vddl 0 1.8
+Vclk clk 0 PULSE(0 1.8 7.6090e-10 4.0000e-11 4.0000e-11 3.5045e-10 7.8090e-10)
+Va0 ra0 0 PWL(0.00000e+00 1.8 1.44466e-08 1.8 1.44867e-08 0.0)
+Xff_a0 ra0 clk a0q vddf 0 dff
+Va1 ra1 0 PWL(0.00000e+00 1.8 3.51405e-09 1.8 3.55405e-09 0.0 1.28848e-08 0.0 1.29249e-08 1.8 1.44466e-08 1.8 1.44867e-08 0.0)
+Xff_a1 ra1 clk a1q vddf 0 dff
+Va2 ra2 0 PWL(0.00000e+00 1.8 5.07585e-09 1.8 5.11585e-09 0.0 6.63765e-09 0.0 6.67765e-09 1.8 8.19945e-09 1.8 8.23945e-09 0.0 9.76125e-09 0.0 9.80125e-09 1.8 1.13230e-08 1.8 1.13630e-08 0.0 1.28848e-08 0.0 1.29249e-08 1.8 1.44466e-08 1.8 1.44867e-08 0.0)
+Xff_a2 ra2 clk a2q vddf 0 dff
+Va3 ra3 0 PWL(0.00000e+00 1.8 8.19945e-09 1.8 8.23945e-09 0.0 1.13230e-08 0.0 1.13630e-08 1.8 1.44466e-08 1.8 1.44867e-08 0.0)
+Xff_a3 ra3 clk a3q vddf 0 dff
+Vb0 rb0 0 PWL(0.00000e+00 0.0 3.51405e-09 0.0 3.55405e-09 1.8 1.28848e-08 1.8 1.29249e-08 0.0)
+Xff_b0 rb0 clk b0q vddf 0 dff
+Vb1 rb1 0 PWL(0.00000e+00 0.0 4.29495e-09 0.0 4.33495e-09 1.8 5.07585e-09 1.8 5.11585e-09 0.0 5.85675e-09 0.0 5.89675e-09 1.8 6.63765e-09 1.8 6.67765e-09 0.0 7.41855e-09 0.0 7.45855e-09 1.8 8.19945e-09 1.8 8.23945e-09 0.0 8.98035e-09 0.0 9.02035e-09 1.8 9.76125e-09 1.8 9.80125e-09 0.0 1.05421e-08 0.0 1.05821e-08 1.8 1.13230e-08 1.8 1.13630e-08 0.0 1.21039e-08 0.0 1.21440e-08 1.8 1.28848e-08 1.8 1.29249e-08 0.0)
+Xff_b1 rb1 clk b1q vddf 0 dff
+Vb2 rb2 0 PWL(0.00000e+00 0.0 5.07585e-09 0.0 5.11585e-09 1.8 6.63765e-09 1.8 6.67765e-09 0.0 9.76125e-09 0.0 9.80125e-09 1.8 1.13230e-08 1.8 1.13630e-08 0.0)
+Xff_b2 rb2 clk b2q vddf 0 dff
+Vb3 rb3 0 PWL(0.00000e+00 0.0)
+Xff_b3 rb3 clk b3q vddf 0 dff
+Vcin rcin 0 PWL(0.00000e+00 0.0 1.17135e-09 0.0 1.21135e-09 1.8 1.95225e-09 1.8 1.99225e-09 0.0 2.73315e-09 0.0 2.77315e-09 1.8 3.51405e-09 1.8 3.55405e-09 0.0 1.36657e-08 0.0 1.37058e-08 1.8 1.44466e-08 1.8 1.44867e-08 0.0)
+Xff_cin rcin clk cinq vddf 0 dff
+Xdut a0q a1q a2q a3q b0q b1q b2q b3q cinq s0 s1 s2 s3 cout coutb vdda 0 cla4
+Xld_s0 s0 ld_s0 vddl 0 inv_x2
+Xoff_s0 s0 clk s0_q vddf 0 dff
+Xld_s1 s1 ld_s1 vddl 0 inv_x2
+Xoff_s1 s1 clk s1_q vddf 0 dff
+Xld_s2 s2 ld_s2 vddl 0 inv_x2
+Xoff_s2 s2 clk s2_q vddf 0 dff
+Xld_s3 s3 ld_s3 vddl 0 inv_x2
+Xoff_s3 s3 clk s3_q vddf 0 dff
+Xld_cout cout ld_cout vddl 0 inv_x2
+Xoff_cout cout clk cout_q vddf 0 dff
+.tran 1p 1.6555e-08
+.control
+run
+set curplottitle="CVSaiJaswanth-2025102022-Q1-6"
+set wr_singlescale
+set wr_vecnames
+wrdata fm_sch.dat v(clk) v(s0_q) v(s1_q) v(s2_q) v(s3_q) v(cout_q) v(s0) v(s1) v(s2) v(s3) v(cout) i(VDDA) i(VDDF) i(VDDL)
+plot v(clk) v(s0_q)+2 v(s1_q)+4 v(s2_q)+6 v(s3_q)+8 v(cout_q)+10 title CVSaiJaswanth-2025102022-Q1-6
+.endc
+.end

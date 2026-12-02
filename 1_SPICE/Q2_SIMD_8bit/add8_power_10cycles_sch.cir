@@ -1,0 +1,84 @@
+* registered 8-bit adder, T = 988.7 ps
+.include ../lib/180nm.tech
+.include ../lib/cells.lib
+.include ../lib/add8.sub
+
+VDDA vdda 0 1.8
+VDDF vddf 0 1.8
+VDDL vddl 0 1.8
+Vclk clk 0 PULSE(0 1.8 9.6866e-10 4.0000e-11 4.0000e-11 4.5433e-10 9.8866e-10)
+Va0 ra0 0 PWL(0.00000e+00 1.8 5.43763e-09 1.8 5.47763e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0 1.33469e-08 0.0 1.33869e-08 1.8)
+Xff_a0 ra0 clk a0q vddf 0 dff
+Va1 ra1 0 PWL(0.00000e+00 1.8 1.48299e-09 1.8 1.52299e-09 0.0 2.47165e-09 0.0 2.51165e-09 1.8 4.44897e-09 1.8 4.48897e-09 0.0 6.42630e-09 0.0 6.46630e-09 1.8)
+Xff_a1 ra1 clk a1q vddf 0 dff
+Va2 ra2 0 PWL(0.00000e+00 1.8 1.48299e-09 1.8 1.52299e-09 0.0 2.47165e-09 0.0 2.51165e-09 1.8 3.46031e-09 1.8 3.50031e-09 0.0 4.44897e-09 0.0 4.48897e-09 1.8 5.43763e-09 1.8 5.47763e-09 0.0 6.42630e-09 0.0 6.46630e-09 1.8 7.41496e-09 1.8 7.45496e-09 0.0 8.40362e-09 0.0 8.44362e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0 1.13696e-08 0.0 1.14096e-08 1.8 1.23583e-08 1.8 1.23983e-08 0.0)
+Xff_a2 ra2 clk a2q vddf 0 dff
+Va3 ra3 0 PWL(0.00000e+00 0.0 2.47165e-09 0.0 2.51165e-09 1.8 4.44897e-09 1.8 4.48897e-09 0.0 6.42630e-09 0.0 6.46630e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 1.13696e-08 0.0 1.14096e-08 1.8 1.23583e-08 1.8 1.23983e-08 0.0)
+Xff_a3 ra3 clk a3q vddf 0 dff
+Va4 ra4 0 PWL(0.00000e+00 0.0 2.47165e-09 0.0 2.51165e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 9.39228e-09 0.0 9.43228e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0 1.33469e-08 0.0 1.33869e-08 1.8)
+Xff_a4 ra4 clk a4q vddf 0 dff
+Va5 ra5 0 PWL(0.00000e+00 1.8 2.47165e-09 1.8 2.51165e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0)
+Xff_a5 ra5 clk a5q vddf 0 dff
+Va6 ra6 0 PWL(0.00000e+00 1.8 3.46031e-09 1.8 3.50031e-09 0.0 5.43763e-09 0.0 5.47763e-09 1.8 6.42630e-09 1.8 6.46630e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 9.39228e-09 0.0 9.43228e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0)
+Xff_a6 ra6 clk a6q vddf 0 dff
+Va7 ra7 0 PWL(0.00000e+00 1.8 1.48299e-09 1.8 1.52299e-09 0.0 3.46031e-09 0.0 3.50031e-09 1.8 4.44897e-09 1.8 4.48897e-09 0.0 8.40362e-09 0.0 8.44362e-09 1.8 9.39228e-09 1.8 9.43228e-09 0.0 1.13696e-08 0.0 1.14096e-08 1.8)
+Xff_a7 ra7 clk a7q vddf 0 dff
+Vb0 rb0 0 PWL(0.00000e+00 0.0 5.43763e-09 0.0 5.47763e-09 1.8 6.42630e-09 1.8 6.46630e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 9.39228e-09 1.8 9.43228e-09 0.0 1.03809e-08 0.0 1.04209e-08 1.8 1.13696e-08 1.8 1.14096e-08 0.0 1.23583e-08 0.0 1.23983e-08 1.8)
+Xff_b0 rb0 clk b0q vddf 0 dff
+Vb1 rb1 0 PWL(0.00000e+00 1.8 2.47165e-09 1.8 2.51165e-09 0.0 4.44897e-09 0.0 4.48897e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 9.39228e-09 0.0 9.43228e-09 1.8 1.13696e-08 1.8 1.14096e-08 0.0 1.33469e-08 0.0 1.33869e-08 1.8)
+Xff_b1 rb1 clk b1q vddf 0 dff
+Vb2 rb2 0 PWL(0.00000e+00 1.8 2.47165e-09 1.8 2.51165e-09 0.0 5.43763e-09 0.0 5.47763e-09 1.8 6.42630e-09 1.8 6.46630e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 9.39228e-09 0.0 9.43228e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0 1.33469e-08 0.0 1.33869e-08 1.8)
+Xff_b2 rb2 clk b2q vddf 0 dff
+Vb3 rb3 0 PWL(0.00000e+00 1.8 2.47165e-09 1.8 2.51165e-09 0.0 3.46031e-09 0.0 3.50031e-09 1.8 5.43763e-09 1.8 5.47763e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 1.03809e-08 0.0 1.04209e-08 1.8 1.13696e-08 1.8 1.14096e-08 0.0 1.33469e-08 0.0 1.33869e-08 1.8)
+Xff_b3 rb3 clk b3q vddf 0 dff
+Vb4 rb4 0 PWL(0.00000e+00 0.0 1.48299e-09 0.0 1.52299e-09 1.8 3.46031e-09 1.8 3.50031e-09 0.0 6.42630e-09 0.0 6.46630e-09 1.8 7.41496e-09 1.8 7.45496e-09 0.0 9.39228e-09 0.0 9.43228e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0 1.13696e-08 0.0 1.14096e-08 1.8 1.23583e-08 1.8 1.23983e-08 0.0)
+Xff_b4 rb4 clk b4q vddf 0 dff
+Vb5 rb5 0 PWL(0.00000e+00 1.8 1.48299e-09 1.8 1.52299e-09 0.0 2.47165e-09 0.0 2.51165e-09 1.8 3.46031e-09 1.8 3.50031e-09 0.0 8.40362e-09 0.0 8.44362e-09 1.8 9.39228e-09 1.8 9.43228e-09 0.0 1.03809e-08 0.0 1.04209e-08 1.8 1.13696e-08 1.8 1.14096e-08 0.0 1.23583e-08 0.0 1.23983e-08 1.8 1.33469e-08 1.8 1.33869e-08 0.0)
+Xff_b5 rb5 clk b5q vddf 0 dff
+Vb6 rb6 0 PWL(0.00000e+00 1.8 2.47165e-09 1.8 2.51165e-09 0.0 3.46031e-09 0.0 3.50031e-09 1.8 5.43763e-09 1.8 5.47763e-09 0.0 8.40362e-09 0.0 8.44362e-09 1.8 9.39228e-09 1.8 9.43228e-09 0.0 1.13696e-08 0.0 1.14096e-08 1.8 1.23583e-08 1.8 1.23983e-08 0.0)
+Xff_b6 rb6 clk b6q vddf 0 dff
+Vb7 rb7 0 PWL(0.00000e+00 1.8 1.48299e-09 1.8 1.52299e-09 0.0 4.44897e-09 0.0 4.48897e-09 1.8 5.43763e-09 1.8 5.47763e-09 0.0 8.40362e-09 0.0 8.44362e-09 1.8 1.03809e-08 1.8 1.04209e-08 0.0 1.13696e-08 0.0 1.14096e-08 1.8 1.33469e-08 1.8 1.33869e-08 0.0)
+Xff_b7 rb7 clk b7q vddf 0 dff
+Vcin rcin 0 PWL(0.00000e+00 1.8 3.46031e-09 1.8 3.50031e-09 0.0 4.44897e-09 0.0 4.48897e-09 1.8 5.43763e-09 1.8 5.47763e-09 0.0 7.41496e-09 0.0 7.45496e-09 1.8 8.40362e-09 1.8 8.44362e-09 0.0 9.39228e-09 0.0 9.43228e-09 1.8 1.13696e-08 1.8 1.14096e-08 0.0)
+Xff_cin rcin clk cinq vddf 0 dff
+Vsimd rsimd 0 PWL(0.00000e+00 1.8)
+Xff_simd rsimd clk simdq vddf 0 dff
+Xdut a0q a1q a2q a3q a4q a5q a6q a7q b0q b1q b2q b3q b4q b5q b6q b7q cinq s0 s1 s2 s3 s4 s5 s6 s7 cout simdq cout_lo vdda 0 add8_simd
+Xld_s0 s0 ld_s0 vddl 0 inv_x2
+Xoff_s0 s0 clk s0_q vddf 0 dff
+Xld_s1 s1 ld_s1 vddl 0 inv_x2
+Xoff_s1 s1 clk s1_q vddf 0 dff
+Xld_s2 s2 ld_s2 vddl 0 inv_x2
+Xoff_s2 s2 clk s2_q vddf 0 dff
+Xld_s3 s3 ld_s3 vddl 0 inv_x2
+Xoff_s3 s3 clk s3_q vddf 0 dff
+Xld_s4 s4 ld_s4 vddl 0 inv_x2
+Xoff_s4 s4 clk s4_q vddf 0 dff
+Xld_s5 s5 ld_s5 vddl 0 inv_x2
+Xoff_s5 s5 clk s5_q vddf 0 dff
+Xld_s6 s6 ld_s6 vddl 0 inv_x2
+Xoff_s6 s6 clk s6_q vddf 0 dff
+Xld_s7 s7 ld_s7 vddl 0 inv_x2
+Xoff_s7 s7 clk s7_q vddf 0 dff
+Xld_cout cout ld_cout vddl 0 inv_x2
+Xoff_cout cout clk cout_q vddf 0 dff
+Xld_cout_lo cout_lo ld_cout_lo vddl 0 inv_x2
+Xoff_cout_lo cout_lo clk cout_lo_q vddf 0 dff
+.tran 1p 1.6016e-08
+.control
+run
+set curplottitle="CVSaiJaswanth-2025102022-Q2-4"
+set wr_singlescale
+set wr_vecnames
+wrdata p8_sch.dat v(clk) v(s0_q) v(s1_q) v(s2_q) v(s3_q) v(s4_q) v(s5_q) v(s6_q) v(s7_q) v(cout_q) v(cout_lo_q) v(s0) v(s1) v(s2) v(s3) v(s4) v(s5) v(s6) v(s7) v(cout) v(cout_lo) i(VDDA) i(VDDF) i(VDDL)
+plot v(clk) v(s0_q)+2 v(s1_q)+4 v(s2_q)+6 v(s3_q)+8 v(s4_q)+10 v(s5_q)+12 v(s6_q)+14 v(s7_q)+16 v(cout_q)+18 v(cout_lo_q)+20 title CVSaiJaswanth-2025102022-Q2-4
+meas tran iadd avg i(VDDA) from=1.977320e-09 to=1.186392e-08
+meas tran iflop avg i(VDDF) from=1.977320e-09 to=1.186392e-08
+meas tran iload avg i(VDDL) from=1.977320e-09 to=1.186392e-08
+let p_adder_uW = -1.8*iadd*1e6
+let p_flops_uW = -1.8*iflop*1e6
+let p_loads_uW = -1.8*iload*1e6
+echo clock period = 988.7 ps, power averaged over 10 cycles after 2 warm-up cycles
+print p_adder_uW p_flops_uW p_loads_uW
+.endc
+.end

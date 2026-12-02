@@ -1,0 +1,6 @@
+* proposed dual-rail carry-gating cell
+.subckt simd_gate cout_lo c4b simd cin1 cin1b vdd gnd
+Xsimdb simd simdb vdd gnd inv_x1
+Xgn cout_lo simdb cin1b vdd gnd nand2_x2
+Xgr c4b simd cin1 vdd gnd nor2_x1p5
+.ends simd_gate

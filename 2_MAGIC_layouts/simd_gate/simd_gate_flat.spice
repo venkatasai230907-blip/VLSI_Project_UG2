@@ -1,0 +1,59 @@
+* SPICE3 file created from simd_gate_flat.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 Xgn/b simd gnd Gnd nfet w=5 l=2
++  ad=45 pd=28 as=337 ps=130
+M1001 Xgn/b simd vdd vdd pfet w=10 l=2
++  ad=90 pd=38 as=640 ps=184
+M1002 gnd c4b cin1 Gnd nfet w=8 l=2
++  ad=0 pd=0 as=144 ps=68
+M1003 gnd Xgn/b a_59_12# Gnd nfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1004 cin1 simd gnd Gnd nfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 cin1b Xgn/b vdd vdd pfet w=20 l=2
++  ad=360 pd=116 as=0 ps=0
+M1006 a_59_12# cout_lo cin1b Gnd nfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1007 a_15_223# c4b cin1 vdd pfet w=30 l=2
++  ad=420 pd=88 as=270 ps=78
+M1008 vdd simd a_15_223# vdd pfet w=30 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 vdd cout_lo cin1b vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 vdd simd 0.36fF
+C1 cin1 cin1b 0.09fF
+C2 vdd cout_lo 0.18fF
+C3 Xgn/b cin1b 0.10fF
+C4 a_59_12# cout_lo 0.00fF
+C5 simd c4b 0.07fF
+C6 c4b cout_lo 0.08fF
+C7 vdd cin1b 0.22fF
+C8 cin1b c4b 0.09fF
+C9 simd cout_lo 0.08fF
+C10 Xgn/b cin1 0.04fF
+C11 gnd cin1b 0.04fF
+C12 simd cin1b 0.09fF
+C13 cin1b cout_lo 0.32fF
+C14 vdd cin1 0.18fF
+C15 a_15_223# c4b 0.01fF
+C16 vdd Xgn/b 0.33fF
+C17 Xgn/b a_59_12# 0.00fF
+C18 cin1 c4b 0.32fF
+C19 simd a_15_223# 0.01fF
+C20 cin1 gnd 0.08fF
+C21 cin1 simd 0.22fF
+C22 vdd c4b 0.17fF
+C23 cin1 cout_lo 0.34fF
+C24 Xgn/b gnd 0.04fF
+C25 Xgn/b simd 0.05fF
+C26 Xgn/b cout_lo 0.08fF
+C27 cin1b Gnd 0.84fF
+C28 Xgn/b Gnd 0.83fF
+C29 cout_lo Gnd 0.48fF
+C30 cin1 Gnd 1.00fF
+C31 simd Gnd 1.23fF
+C32 c4b Gnd 0.68fF
+C33 gnd Gnd 0.57fF
+C34 vdd Gnd 12.27fF

@@ -1,0 +1,97 @@
+magic
+tech scmos
+timestamp 1793943651
+<< checkpaint >>
+rect -70 190 130 385
+rect -70 -67 174 190
+<< metal1 >>
+rect -50 317 0 318
+rect -50 311 -49 317
+rect -43 311 0 317
+rect -50 310 0 311
+rect -30 199 0 207
+rect -30 119 -22 199
+rect -30 111 0 119
+rect -50 7 0 8
+rect -50 1 -49 7
+rect -43 1 0 7
+rect -50 0 0 1
+<< m2contact >>
+rect -49 311 -43 317
+rect -49 1 -43 7
+<< metal2 >>
+rect -50 317 -42 318
+rect -50 311 -49 317
+rect -43 311 -42 317
+rect -50 7 -42 311
+rect -50 1 -49 7
+rect -43 1 -42 7
+rect -50 0 -42 1
+<< metal3 >>
+rect 12 179 15 198
+rect 28 179 31 198
+rect 53 179 56 198
+rect 12 120 15 127
+rect 37 120 40 136
+rect 56 120 59 154
+rect 72 120 75 136
+rect 97 120 100 163
+<< m4contact >>
+rect 11 174 16 179
+rect 27 174 32 179
+rect 52 174 57 179
+rect 96 163 101 168
+rect 55 154 60 159
+rect 36 136 41 141
+rect 11 127 16 132
+rect 71 136 76 141
+<< metal4 >>
+rect 11 179 16 181
+rect 27 179 32 181
+rect 52 179 57 181
+rect -22 163 96 168
+rect -22 154 55 159
+rect -22 145 52 150
+rect -22 136 11 141
+rect 41 136 71 141
+rect -22 127 11 132
+rect 16 127 27 132
+<< m5contact >>
+rect 11 181 16 186
+rect 27 181 32 186
+rect 52 181 57 186
+rect 52 145 57 150
+rect 11 136 16 141
+rect 27 127 32 132
+<< metal5 >>
+rect 12 141 15 181
+rect 28 132 31 181
+rect 53 150 56 181
+use nor2_x1p5_m  Xgr
+timestamp 1793943651
+transform 1 0 0 0 1 195
+box -3 0 63 123
+use nand2_x2  Xgn
+timestamp 1793943651
+transform 1 0 44 0 1 0
+box -3 0 63 123
+use inv_x1  Xsimdb
+timestamp 1793943651
+transform 1 0 0 0 1 0
+box -3 0 47 123
+<< labels >>
+rlabel metal4 -20 128 -17 131 0 simd
+port 1 nsew
+rlabel metal4 -20 137 -17 140 0 c4b
+port 2 nsew
+rlabel metal4 -20 146 -17 149 0 cin1
+port 3 nsew
+rlabel metal4 -20 155 -17 158 0 cout_lo
+port 4 nsew
+rlabel metal4 -20 164 -17 167 0 cin1b
+port 5 nsew
+rlabel metal1 -30 111 -22 119 0 vdd
+port 6 nsew
+rlabel metal1 -50 0 -42 8 0 gnd
+port 7 nsew
+<< end >>

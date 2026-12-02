@@ -1,0 +1,66 @@
+.subckt reg4 ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 rcin clk s0_q s1_q s2_q s3_q cout_q vdd gnd
+Xff_a0 ra0 clk a0q vdd gnd dff
+Xff_a1 ra1 clk a1q vdd gnd dff
+Xff_a2 ra2 clk a2q vdd gnd dff
+Xff_a3 ra3 clk a3q vdd gnd dff
+Xff_b0 rb0 clk b0q vdd gnd dff
+Xff_b1 rb1 clk b1q vdd gnd dff
+Xff_b2 rb2 clk b2q vdd gnd dff
+Xff_b3 rb3 clk b3q vdd gnd dff
+Xff_cin rcin clk cinq vdd gnd dff
+Xc0b cinq c0b vdd gnd inv_x1p75
+Xc1 gb0 tb0 c0b c1 vdd gnd oai21_x1p5
+Xg0 gb0 g0 vdd gnd inv_x1
+Xgb0 a0q b0q gb0 vdd gnd nand2_x2
+Xp0 tb0 g0 p0 vdd gnd nor2_x1
+Xpb0 t0 gb0 pb0 vdd gnd nand2_x1
+Xs0 p0 pb0 cinq c0b s0 vdd gnd xtg_x1
+Xt0 tb0 t0 vdd gnd inv_x1
+Xtb0 a0q b0q tb0 vdd gnd nor2_x3
+XG10 gb1 tb1 gb0 G10 vdd gnd oai21_x2
+XP10 tb1 tb0 P10 vdd gnd nor2_x1
+Xc1b c1 c1b vdd gnd inv_x1
+Xc2b G10 P10 cinq c2b vdd gnd aoi21_x1p5
+Xg1 gb1 g1 vdd gnd inv_x1
+Xgb1 a1q b1q gb1 vdd gnd nand2_x2
+Xp1 tb1 g1 p1 vdd gnd nor2_x1
+Xpb1 t1 gb1 pb1 vdd gnd nand2_x1
+Xs1 p1 pb1 c1 c1b s1 vdd gnd xtg_x1
+Xt1 tb1 t1 vdd gnd inv_x1
+Xtb1 a1q b1q tb1 vdd gnd nor2_x3
+XG21 gb2 tb2 gb1 G21 vdd gnd oai21_x2
+XP21 tb2 tb1 P21 vdd gnd nor2_x1
+Xc2 c2b c2 vdd gnd inv_x2
+Xc3b G21 P21 c1 c3b vdd gnd aoi21_x1p5
+Xg2 gb2 g2 vdd gnd inv_x1
+Xgb2 a2q b2q gb2 vdd gnd nand2_x2
+Xp2 tb2 g2 p2 vdd gnd nor2_x1
+Xpb2 t2 gb2 pb2 vdd gnd nand2_x1
+Xs2 p2 pb2 c2 c2b s2 vdd gnd xtg_x1
+Xt2 tb2 t2 vdd gnd inv_x1
+Xtb2 a2q b2q tb2 vdd gnd nor2_x3
+XG30 G32 P32 G10 G30b vdd gnd aoi21_x1p5
+XG32 gb3 tb3 gb2 G32 vdd gnd oai21_x2
+XP30 P32 P10 P30b vdd gnd nand2_x1
+XP32 tb3 tb2 P32 vdd gnd nor2_x1
+Xc3 c3b c3 vdd gnd inv_x2
+Xc4 G30b P30b c0b cout vdd gnd oai21_x2
+Xc4b cout coutb vdd gnd inv_x1
+Xg3 gb3 g3 vdd gnd inv_x1
+Xgb3 a3q b3q gb3 vdd gnd nand2_x2
+Xp3 tb3 g3 p3 vdd gnd nor2_x1
+Xpb3 t3 gb3 pb3 vdd gnd nand2_x1
+Xs3 p3 pb3 c3 c3b s3 vdd gnd xtg_x1
+Xt3 tb3 t3 vdd gnd inv_x1
+Xtb3 a3q b3q tb3 vdd gnd nor2_x3
+Xld_s0 s0 ld_s0 vdd gnd inv_x2
+Xoff_s0 s0 clk s0_q vdd gnd dff
+Xld_s1 s1 ld_s1 vdd gnd inv_x2
+Xoff_s1 s1 clk s1_q vdd gnd dff
+Xld_s2 s2 ld_s2 vdd gnd inv_x2
+Xoff_s2 s2 clk s2_q vdd gnd dff
+Xld_s3 s3 ld_s3 vdd gnd inv_x2
+Xoff_s3 s3 clk s3_q vdd gnd dff
+Xld_cout cout ld_cout vdd gnd inv_x2
+Xoff_cout cout clk cout_q vdd gnd dff
+.ends reg4

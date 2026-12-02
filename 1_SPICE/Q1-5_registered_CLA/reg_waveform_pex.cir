@@ -1,0 +1,31 @@
+* registered 4-bit adder, T = 1216.0 ps
+.include ../lib/180nm.tech
+.include ../lib/cells.lib
+.include ../lib/reg4_pex.sub
+
+VDDA vdda 0 1.8
+VDDF vddf 0 1.8
+VDDL vddl 0 1.8
+Vclk clk 0 PULSE(0 1.8 1.1960e-09 4.0000e-11 4.0000e-11 5.6802e-10 1.2160e-09)
+Va0 ra0 0 PWL(0.00000e+00 1.8)
+Va1 ra1 0 PWL(0.00000e+00 1.8)
+Va2 ra2 0 PWL(0.00000e+00 1.8)
+Va3 ra3 0 PWL(0.00000e+00 1.8)
+Vb0 rb0 0 PWL(0.00000e+00 0.0)
+Vb1 rb1 0 PWL(0.00000e+00 0.0)
+Vb2 rb2 0 PWL(0.00000e+00 0.0)
+Vb3 rb3 0 PWL(0.00000e+00 0.0)
+Vcin rcin 0 PWL(0.00000e+00 0.0 1.82405e-09 0.0 1.86405e-09 1.8 3.04008e-09 1.8 3.08008e-09 0.0 4.25611e-09 0.0 4.29611e-09 1.8 5.47214e-09 1.8 5.51214e-09 0.0 6.68817e-09 0.0 6.72817e-09 1.8 7.90420e-09 1.8 7.94420e-09 0.0 9.12023e-09 0.0 9.16023e-09 1.8)
+Xdut ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 rcin clk s0_q s1_q s2_q s3_q cout_q vdda 0 reg4_pex
+.tran 1p 1.2404e-08
+.control
+run
+set curplottitle=CVSaiJaswanth-2025102022-Q1-10
+set hcopydevtype=svg
+set color0=white
+set color1=black
+set svg_intopts = ( 1400 920 18 0 1 3 0 )
+hardcopy ng_reg_pex.svg v(clk) v(s0_q)+2 v(s1_q)+4 v(s2_q)+6 v(s3_q)+8 v(cout_q)+10 title CVSaiJaswanth-2025102022-Q1-10 xlabel time ylabel V
+plot v(clk) v(s0_q)+2 v(s1_q)+4 v(s2_q)+6 v(s3_q)+8 v(cout_q)+10 title CVSaiJaswanth-2025102022-Q1-10
+.endc
+.end

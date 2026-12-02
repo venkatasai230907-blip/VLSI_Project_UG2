@@ -1,0 +1,102 @@
+* 8-bit adder worst case (add8_base, SIMD_MODE=None)
+.include ../lib/180nm.tech
+.include ../lib/cells.lib
+.include ../lib/add8.sub
+.param SUPPLY=1.8
+VDD vdd 0 {SUPPLY}
+
+Va0 ra0 0 {SUPPLY}
+Vb0 rb0 0 0
+Xdra0a ra0 ra0_b vdd 0 inv_x1
+Xdra0b ra0_b a0 vdd 0 inv_x3
+Xdrb0a rb0 rb0_b vdd 0 inv_x1
+Xdrb0b rb0_b b0 vdd 0 inv_x3
+Va1 ra1 0 {SUPPLY}
+Vb1 rb1 0 0
+Xdra1a ra1 ra1_b vdd 0 inv_x1
+Xdra1b ra1_b a1 vdd 0 inv_x3
+Xdrb1a rb1 rb1_b vdd 0 inv_x1
+Xdrb1b rb1_b b1 vdd 0 inv_x3
+Va2 ra2 0 {SUPPLY}
+Vb2 rb2 0 0
+Xdra2a ra2 ra2_b vdd 0 inv_x1
+Xdra2b ra2_b a2 vdd 0 inv_x3
+Xdrb2a rb2 rb2_b vdd 0 inv_x1
+Xdrb2b rb2_b b2 vdd 0 inv_x3
+Va3 ra3 0 {SUPPLY}
+Vb3 rb3 0 0
+Xdra3a ra3 ra3_b vdd 0 inv_x1
+Xdra3b ra3_b a3 vdd 0 inv_x3
+Xdrb3a rb3 rb3_b vdd 0 inv_x1
+Xdrb3b rb3_b b3 vdd 0 inv_x3
+Va4 ra4 0 {SUPPLY}
+Vb4 rb4 0 0
+Xdra4a ra4 ra4_b vdd 0 inv_x1
+Xdra4b ra4_b a4 vdd 0 inv_x3
+Xdrb4a rb4 rb4_b vdd 0 inv_x1
+Xdrb4b rb4_b b4 vdd 0 inv_x3
+Va5 ra5 0 {SUPPLY}
+Vb5 rb5 0 0
+Xdra5a ra5 ra5_b vdd 0 inv_x1
+Xdra5b ra5_b a5 vdd 0 inv_x3
+Xdrb5a rb5 rb5_b vdd 0 inv_x1
+Xdrb5b rb5_b b5 vdd 0 inv_x3
+Va6 ra6 0 {SUPPLY}
+Vb6 rb6 0 0
+Xdra6a ra6 ra6_b vdd 0 inv_x1
+Xdra6b ra6_b a6 vdd 0 inv_x3
+Xdrb6a rb6 rb6_b vdd 0 inv_x1
+Xdrb6b rb6_b b6 vdd 0 inv_x3
+Va7 ra7 0 {SUPPLY}
+Vb7 rb7 0 0
+Xdra7a ra7 ra7_b vdd 0 inv_x1
+Xdra7b ra7_b a7 vdd 0 inv_x3
+Xdrb7a rb7 rb7_b vdd 0 inv_x1
+Xdrb7b rb7_b b7 vdd 0 inv_x3
+Vc rc 0 PULSE(0 {SUPPLY} 0.5n 50p 50p 1.5n 3n)
+Xdrca rc rc_b vdd 0 inv_x1
+Xdrcb rc_b cin vdd 0 inv_x3
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout vdd 0 add8_base
+Xld0 s0 ld_s0 vdd 0 inv_x2
+Xld1 s1 ld_s1 vdd 0 inv_x2
+Xld2 s2 ld_s2 vdd 0 inv_x2
+Xld3 s3 ld_s3 vdd 0 inv_x2
+Xld4 s4 ld_s4 vdd 0 inv_x2
+Xld5 s5 ld_s5 vdd 0 inv_x2
+Xld6 s6 ld_s6 vdd 0 inv_x2
+Xld7 s7 ld_s7 vdd 0 inv_x2
+Xld8 cout ld_cout vdd 0 inv_x2
+.tran 1p 4e-09
+.meas tran tphl_s0 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s0) VAL=0.9 FALL=1
+.meas tran tplh_s0 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s0) VAL=0.9 RISE=1
+.meas tran tphl_s1 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1
+.meas tran tplh_s1 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s1) VAL=0.9 RISE=1
+.meas tran tphl_s2 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1
+.meas tran tplh_s2 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s2) VAL=0.9 RISE=1
+.meas tran tphl_s3 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1
+.meas tran tplh_s3 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s3) VAL=0.9 RISE=1
+.meas tran tphl_s4 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s4) VAL=0.9 FALL=1
+.meas tran tplh_s4 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s4) VAL=0.9 RISE=1
+.meas tran tphl_s5 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s5) VAL=0.9 FALL=1
+.meas tran tplh_s5 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s5) VAL=0.9 RISE=1
+.meas tran tphl_s6 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s6) VAL=0.9 FALL=1
+.meas tran tplh_s6 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s6) VAL=0.9 RISE=1
+.meas tran tphl_s7 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s7) VAL=0.9 FALL=1
+.meas tran tplh_s7 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s7) VAL=0.9 RISE=1
+.meas tran tplh_cout TRIG v(cin) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 RISE=1
+.meas tran tphl_cout TRIG v(cin) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 FALL=1
+.meas tran max_s7 MAX v(s7) FROM=0.4n TO=4e-09
+.meas tran min_s7 MIN v(s7) FROM=0.4n TO=4e-09
+.meas tran max_cout MAX v(cout) FROM=0.4n TO=4e-09
+.meas tran min_cout MIN v(cout) FROM=0.4n TO=4e-09
+.control
+run
+set curplottitle=CVSaiJaswanth-2025102022-Q2-3
+set hcopydevtype=svg
+set color0=white
+set color1=black
+set svg_intopts = ( 1400 740 18 0 1 3 0 )
+hardcopy ng_add8_sch_base.svg v(cin) v(s3)+2 v(s7)+4 v(cout)+6 xlimit 3.000e-10 4.000e-09 title CVSaiJaswanth-2025102022-Q2-3 xlabel time ylabel V
+plot v(cin) v(s3)+2 v(s7)+4 v(cout)+6 title CVSaiJaswanth-2025102022-Q2-3
+.endc
+.end

@@ -1,0 +1,49 @@
+* Post-layout netlist of simd_gate extracted by Magic (ext2spice cthresh 0)
+* 10 transistors, 35 parasitic capacitors
+.subckt simd_gate_pex cout_lo c4b simd cin1 cin1b vdd gnd
+M1000 Xgn/b simd gnd Gnd CMOSN W=0.4500u L=0.1800u AD=0.36450p AS=2.72970p PD=2.5200u PS=11.7000u
+M1001 Xgn/b simd vdd vdd CMOSP W=0.9000u L=0.1800u AD=0.72900p AS=5.18400p PD=3.4200u PS=16.5600u
+M1002 gnd c4b cin1 Gnd CMOSN W=0.7200u L=0.1800u AD=0.00000p AS=1.16640p PD=0.0000u PS=6.1200u
+M1003 gnd Xgn/b a_59_12# Gnd CMOSN W=1.8000u L=0.1800u AD=0.00000p AS=2.26800p PD=0.0000u PS=6.1200u
+M1004 cin1 simd gnd Gnd CMOSN W=0.7200u L=0.1800u AD=0.00000p AS=0.00000p PD=0.0000u PS=0.0000u
+M1005 cin1b Xgn/b vdd vdd CMOSP W=1.8000u L=0.1800u AD=2.91600p AS=0.00000p PD=10.4400u PS=0.0000u
+M1006 a_59_12# cout_lo cin1b Gnd CMOSN W=1.8000u L=0.1800u AD=0.00000p AS=1.45800p PD=0.0000u PS=5.2200u
+M1007 a_15_223# c4b cin1 vdd CMOSP W=2.7000u L=0.1800u AD=3.40200p AS=2.18700p PD=7.9200u PS=7.0200u
+M1008 vdd simd a_15_223# vdd CMOSP W=2.7000u L=0.1800u AD=0.00000p AS=0.00000p PD=0.0000u PS=0.0000u
+M1009 vdd cout_lo cin1b vdd CMOSP W=1.8000u L=0.1800u AD=0.00000p AS=0.00000p PD=0.0000u PS=0.0000u
+C0 cout_lo Xgn/b 0.08fF
+C1 a_15_223# c4b 0.01fF
+C2 vdd simd 0.36fF
+C3 cin1b c4b 0.09fF
+C4 cin1b cin1 0.09fF
+C5 cin1b Xgn/b 0.10fF
+C6 a_59_12# cout_lo 0.00fF
+C7 cin1b gnd 0.04fF
+C8 vdd c4b 0.17fF
+C9 vdd cin1 0.18fF
+C10 vdd Xgn/b 0.33fF
+C11 c4b simd 0.07fF
+C12 cin1 simd 0.22fF
+C13 simd Xgn/b 0.05fF
+C14 cin1b cout_lo 0.32fF
+C15 cin1 c4b 0.32fF
+C16 cin1 Xgn/b 0.04fF
+C17 cin1 gnd 0.08fF
+C18 gnd Xgn/b 0.04fF
+C19 vdd cout_lo 0.18fF
+C20 a_59_12# Xgn/b 0.00fF
+C21 cout_lo simd 0.08fF
+C22 vdd cin1b 0.22fF
+C23 a_15_223# simd 0.01fF
+C24 cin1b simd 0.09fF
+C25 c4b cout_lo 0.08fF
+C26 cin1 cout_lo 0.34fF
+C27 cin1b Gnd 0.84fF
+C28 Xgn/b Gnd 0.83fF
+C29 cout_lo Gnd 0.48fF
+C30 cin1 Gnd 1.00fF
+C31 simd Gnd 1.23fF
+C32 c4b Gnd 0.68fF
+C33 gnd Gnd 0.57fF
+C34 vdd Gnd 12.27fF
+.ends simd_gate_pex

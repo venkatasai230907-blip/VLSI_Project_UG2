@@ -1,0 +1,55 @@
+.subckt dv_base d clk q vdd gnd
+Xc1 clk clkb vdd gnd inv_x2
+Xt1 d m clkb clk vdd gnd tg_x1
+Xi1 m mb vdd gnd inv_x1p5
+Xf1 mb mf vdd gnd inv_x1w
+Xt2 mf m clk clkb vdd gnd tg_x1w
+Xt3 mb s clk clkb vdd gnd tg_x1p5
+Xi2 s q vdd gnd inv_x3
+Xf2 q sf vdd gnd inv_x1w
+Xt4 sf s clkb clk vdd gnd tg_x1w
+.ends
+.subckt dv_q4 d clk q vdd gnd
+Xc1 clk clkb vdd gnd inv_x2
+Xt1 d m clkb clk vdd gnd tg_x1
+Xi1 m mb vdd gnd inv_x1p5
+Xf1 mb mf vdd gnd inv_x1w
+Xt2 mf m clk clkb vdd gnd tg_x1w
+Xt3 mb s clk clkb vdd gnd tg_x1p5
+Xi2 s q vdd gnd inv_x4
+Xf2 q sf vdd gnd inv_x1w
+Xt4 sf s clkb clk vdd gnd tg_x1w
+.ends
+.subckt dv_q2 d clk q vdd gnd
+Xc1 clk clkb vdd gnd inv_x2
+Xt1 d m clkb clk vdd gnd tg_x1
+Xi1 m mb vdd gnd inv_x1p5
+Xf1 mb mf vdd gnd inv_x1w
+Xt2 mf m clk clkb vdd gnd tg_x1w
+Xt3 mb s clk clkb vdd gnd tg_x1p5
+Xi2 s q vdd gnd inv_x2
+Xf2 q sf vdd gnd inv_x1w
+Xt4 sf s clkb clk vdd gnd tg_x1w
+.ends
+.subckt dv_m2 d clk q vdd gnd
+Xc1 clk clkb vdd gnd inv_x2
+Xt1 d m clkb clk vdd gnd tg_x1
+Xi1 m mb vdd gnd inv_x2
+Xf1 mb mf vdd gnd inv_x1w
+Xt2 mf m clk clkb vdd gnd tg_x1w
+Xt3 mb s clk clkb vdd gnd tg_x2
+Xi2 s q vdd gnd inv_x3
+Xf2 q sf vdd gnd inv_x1w
+Xt4 sf s clkb clk vdd gnd tg_x1w
+.ends
+.subckt dv_m2q4 d clk q vdd gnd
+Xc1 clk clkb vdd gnd inv_x2
+Xt1 d m clkb clk vdd gnd tg_x1p5
+Xi1 m mb vdd gnd inv_x2
+Xf1 mb mf vdd gnd inv_x1w
+Xt2 mf m clk clkb vdd gnd tg_x1w
+Xt3 mb s clk clkb vdd gnd tg_x2
+Xi2 s q vdd gnd inv_x4
+Xf2 q sf vdd gnd inv_x1w
+Xt4 sf s clkb clk vdd gnd tg_x1w
+.ends

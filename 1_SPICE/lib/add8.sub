@@ -1,0 +1,154 @@
+* ------------------------------------------------------------------
+* 4-bit carry-lookahead adder (static CMOS, parallel-prefix carries)
+*  radix-2 Kogge-Stone prefix carries, cin absorbed as g(-1)
+*  L1 NAND/NOR/INV -> L2 OAI21/NOR2 -> L3 AOI21/NAND2 -> L4 OAI21/INV -> L5 XOR
+*  every sum bit and cout drive the mandated 20L/10L inverter
+* ------------------------------------------------------------------
+.subckt cla4 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout coutb vdd gnd
+Xgb0 a0 b0 gb0 vdd gnd nand2_x2
+Xtb0 a0 b0 tb0 vdd gnd nor2_x3
+Xg0 gb0 g0 vdd gnd inv_x1
+Xt0 tb0 t0 vdd gnd inv_x1
+Xp0 tb0 g0 p0 vdd gnd nor2_x1
+Xpb0 t0 gb0 pb0 vdd gnd nand2_x1
+Xgb1 a1 b1 gb1 vdd gnd nand2_x2
+Xtb1 a1 b1 tb1 vdd gnd nor2_x3
+Xg1 gb1 g1 vdd gnd inv_x1
+Xt1 tb1 t1 vdd gnd inv_x1
+Xp1 tb1 g1 p1 vdd gnd nor2_x1
+Xpb1 t1 gb1 pb1 vdd gnd nand2_x1
+Xgb2 a2 b2 gb2 vdd gnd nand2_x2
+Xtb2 a2 b2 tb2 vdd gnd nor2_x3
+Xg2 gb2 g2 vdd gnd inv_x1
+Xt2 tb2 t2 vdd gnd inv_x1
+Xp2 tb2 g2 p2 vdd gnd nor2_x1
+Xpb2 t2 gb2 pb2 vdd gnd nand2_x1
+Xgb3 a3 b3 gb3 vdd gnd nand2_x2
+Xtb3 a3 b3 tb3 vdd gnd nor2_x3
+Xg3 gb3 g3 vdd gnd inv_x1
+Xt3 tb3 t3 vdd gnd inv_x1
+Xp3 tb3 g3 p3 vdd gnd nor2_x1
+Xpb3 t3 gb3 pb3 vdd gnd nand2_x1
+Xc0b cin c0b vdd gnd inv_x1p75
+Xc1 gb0 tb0 c0b c1 vdd gnd oai21_x1p5
+XG10 gb1 tb1 gb0 G10 vdd gnd oai21_x2
+XP10 tb1 tb0 P10 vdd gnd nor2_x1
+XG21 gb2 tb2 gb1 G21 vdd gnd oai21_x2
+XP21 tb2 tb1 P21 vdd gnd nor2_x1
+XG32 gb3 tb3 gb2 G32 vdd gnd oai21_x2
+XP32 tb3 tb2 P32 vdd gnd nor2_x1
+Xc1b c1 c1b vdd gnd inv_x1
+Xc2b G10 P10 cin c2b vdd gnd aoi21_x1p5
+Xc3b G21 P21 c1 c3b vdd gnd aoi21_x1p5
+XG30 G32 P32 G10 G30b vdd gnd aoi21_x1p5
+XP30 P32 P10 P30b vdd gnd nand2_x1
+Xc4 G30b P30b c0b cout vdd gnd oai21_x2
+Xc4b cout coutb vdd gnd inv_x1
+Xc2 c2b c2 vdd gnd inv_x2
+Xc3 c3b c3 vdd gnd inv_x2
+Xs0 p0 pb0 cin c0b s0 vdd gnd xtg_x1
+Xs1 p1 pb1 c1 c1b s1 vdd gnd xtg_x1
+Xs2 p2 pb2 c2 c2b s2 vdd gnd xtg_x1
+Xs3 p3 pb3 c3 c3b s3 vdd gnd xtg_x1
+.ends cla4
+
+* 4-bit CLA slice with dual-rail carry-in (cla4 without its carry-in inverter)
+.subckt cla4d a0 a1 a2 a3 b0 b1 b2 b3 cin cinb s0 s1 s2 s3 cout coutb vdd gnd
+Xgb0 a0 b0 gb0 vdd gnd nand2_x2
+Xtb0 a0 b0 tb0 vdd gnd nor2_x3
+Xg0 gb0 g0 vdd gnd inv_x1
+Xt0 tb0 t0 vdd gnd inv_x1
+Xp0 tb0 g0 p0 vdd gnd nor2_x1
+Xpb0 t0 gb0 pb0 vdd gnd nand2_x1
+Xgb1 a1 b1 gb1 vdd gnd nand2_x2
+Xtb1 a1 b1 tb1 vdd gnd nor2_x3
+Xg1 gb1 g1 vdd gnd inv_x1
+Xt1 tb1 t1 vdd gnd inv_x1
+Xp1 tb1 g1 p1 vdd gnd nor2_x1
+Xpb1 t1 gb1 pb1 vdd gnd nand2_x1
+Xgb2 a2 b2 gb2 vdd gnd nand2_x2
+Xtb2 a2 b2 tb2 vdd gnd nor2_x3
+Xg2 gb2 g2 vdd gnd inv_x1
+Xt2 tb2 t2 vdd gnd inv_x1
+Xp2 tb2 g2 p2 vdd gnd nor2_x1
+Xpb2 t2 gb2 pb2 vdd gnd nand2_x1
+Xgb3 a3 b3 gb3 vdd gnd nand2_x2
+Xtb3 a3 b3 tb3 vdd gnd nor2_x3
+Xg3 gb3 g3 vdd gnd inv_x1
+Xt3 tb3 t3 vdd gnd inv_x1
+Xp3 tb3 g3 p3 vdd gnd nor2_x1
+Xpb3 t3 gb3 pb3 vdd gnd nand2_x1
+Xc1 gb0 tb0 cinb c1 vdd gnd oai21_x1p5
+XG10 gb1 tb1 gb0 G10 vdd gnd oai21_x2
+XP10 tb1 tb0 P10 vdd gnd nor2_x1
+XG21 gb2 tb2 gb1 G21 vdd gnd oai21_x2
+XP21 tb2 tb1 P21 vdd gnd nor2_x1
+XG32 gb3 tb3 gb2 G32 vdd gnd oai21_x2
+XP32 tb3 tb2 P32 vdd gnd nor2_x1
+Xc1b c1 c1b vdd gnd inv_x1
+Xc2b G10 P10 cin c2b vdd gnd aoi21_x1p5
+Xc3b G21 P21 c1 c3b vdd gnd aoi21_x1p5
+XG30 G32 P32 G10 G30b vdd gnd aoi21_x1p5
+XP30 P32 P10 P30b vdd gnd nand2_x1
+Xc4 G30b P30b cinb cout vdd gnd oai21_x2
+Xc4b cout coutb vdd gnd inv_x1
+Xc2 c2b c2 vdd gnd inv_x2
+Xc3 c3b c3 vdd gnd inv_x2
+Xs0 p0 pb0 cin cinb s0 vdd gnd xtg_x1
+Xs1 p1 pb1 c1 c1b s1 vdd gnd xtg_x1
+Xs2 p2 pb2 c2 c2b s2 vdd gnd xtg_x1
+Xs3 p3 pb3 c3 c3b s3 vdd gnd xtg_x1
+.ends cla4d
+
+* Baseline direct 8-bit CLA: cout(CLA0) wired straight to cin(CLA1)
+.subckt add8_base a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout vdd gnd
+X0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 c4 c4b vdd gnd cla4
+X1 a4 a5 a6 a7 b4 b5 b6 b7 c4 s4 s5 s6 s7 cout c8b vdd gnd cla4
+.ends
+
+* SIMD-reconfigurable 8-bit CLA, gating style = simd
+*  simd=0 : 8-bit add (cin1 = cout0) ; simd=1 : two 4-bit adds (cin1 = 0)
+*  cout_lo = carry out of the low lane (needed in dual 4-bit mode)
+.subckt add8_simd a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout simd cout_lo vdd gnd
+X0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout_lo c4b vdd gnd cla4
+* proposed dual-rail carry-gating cell (replaces CLA1's carry-in inverter):
+*   cin1b = NAND2(cout0, !simd)   cin1 = NOR2(cout0_b, simd)
+*   -> the gated carry reaches CLA1 through the same number of stages as the
+*      direct baseline connection (NAND2 instead of INV on the critical rail)
+Xsimdb simd simdb vdd gnd inv_x1
+Xgn cout_lo simdb cin1b vdd gnd nand2_x2
+Xgr c4b simd cin1 vdd gnd nor2_x1p5
+X1 a4 a5 a6 a7 b4 b5 b6 b7 cin1 cin1b s4 s5 s6 s7 cout c8b vdd gnd cla4d
+.ends
+
+* SIMD-reconfigurable 8-bit CLA, gating style = simd_nor
+*  simd=0 : 8-bit add (cin1 = cout0) ; simd=1 : two 4-bit adds (cin1 = 0)
+*  cout_lo = carry out of the low lane (needed in dual 4-bit mode)
+.subckt add8_simd_nor a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout simd cout_lo vdd gnd
+X0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout_lo c4b vdd gnd cla4
+Xgate c4b simd cin1 vdd gnd nor2_x2
+X1 a4 a5 a6 a7 b4 b5 b6 b7 cin1 s4 s5 s6 s7 cout c8b vdd gnd cla4
+.ends
+
+* SIMD-reconfigurable 8-bit CLA, gating style = simd_and
+*  simd=0 : 8-bit add (cin1 = cout0) ; simd=1 : two 4-bit adds (cin1 = 0)
+*  cout_lo = carry out of the low lane (needed in dual 4-bit mode)
+.subckt add8_simd_and a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout simd cout_lo vdd gnd
+X0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout_lo c4b vdd gnd cla4
+Xsi simd simdb vdd gnd inv_x1
+Xna cout_lo simdb n1 vdd gnd nand2_x2
+Xin n1 cin1 vdd gnd inv_x2
+X1 a4 a5 a6 a7 b4 b5 b6 b7 cin1 s4 s5 s6 s7 cout c8b vdd gnd cla4
+.ends
+
+* SIMD-reconfigurable 8-bit CLA, gating style = simd_tg
+*  simd=0 : 8-bit add (cin1 = cout0) ; simd=1 : two 4-bit adds (cin1 = 0)
+*  cout_lo = carry out of the low lane (needed in dual 4-bit mode)
+.subckt add8_simd_tg a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin s0 s1 s2 s3 s4 s5 s6 s7 cout simd cout_lo vdd gnd
+X0 a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout_lo c4b vdd gnd cla4
+* TG gating: pass cout0 when simd=0, NMOS pulls cin1 low when simd=1
+Xsi simd simdb vdd gnd inv_x1
+Xtg cout_lo cin1 simdb simd vdd gnd tg_x2
+Mpd cin1 simd gnd gnd CMOSN W=0.45u L=0.18u AD=0.2025p AS=0.2025p PD=1.80u PS=1.80u
+X1 a4 a5 a6 a7 b4 b5 b6 b7 cin1 s4 s5 s6 s7 cout c8b vdd gnd cla4
+.ends

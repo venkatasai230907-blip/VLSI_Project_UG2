@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.vcd
+*.vvp
+*.raw
+*.aux
+*.toc
+*.lof
+*.lot
+.Xil/

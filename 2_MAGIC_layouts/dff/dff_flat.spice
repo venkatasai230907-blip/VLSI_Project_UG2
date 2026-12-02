@@ -1,0 +1,90 @@
+* SPICE3 file created from dff_flat.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_193_12# q gnd Gnd nfet w=3 l=2
++  ad=46 pd=36 as=359 ps=172
+M1001 a_15_12# clk gnd Gnd nfet w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1002 a_139_12# a_15_12# a_193_12# Gnd nfet w=3 l=2
++  ad=103 pd=60 as=0 ps=0
+M1003 a_42_12# clk d vdd pfet w=10 l=2
++  ad=121 pd=64 as=90 ps=38
+M1004 a_42_12# a_15_12# a_96_12# vdd pfet w=3 l=2
++  ad=0 pd=0 as=46 ps=36
+M1005 a_96_12# a_69_12# gnd Gnd nfet w=3 l=2
++  ad=46 pd=36 as=0 ps=0
+M1006 a_15_12# clk vdd vdd pfet w=20 l=2
++  ad=180 pd=58 as=647 ps=236
+M1007 q a_139_12# gnd Gnd nfet w=15 l=2
++  ad=135 pd=48 as=0 ps=0
+M1008 a_139_12# clk a_193_12# vdd pfet w=3 l=2
++  ad=166 pd=74 as=46 ps=36
+M1009 a_193_12# q vdd vdd pfet w=3 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 a_69_12# a_42_12# gnd Gnd nfet w=8 l=2
++  ad=144 pd=68 as=0 ps=0
+M1011 q a_139_12# vdd vdd pfet w=30 l=2
++  ad=270 pd=78 as=0 ps=0
+M1012 a_96_12# a_69_12# vdd vdd pfet w=3 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 a_139_12# clk a_69_12# Gnd nfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1014 a_69_12# a_42_12# vdd vdd pfet w=15 l=2
++  ad=270 pd=96 as=0 ps=0
+M1015 a_139_12# a_15_12# a_69_12# vdd pfet w=15 l=2
++  ad=0 pd=0 as=0 ps=0
+M1016 a_42_12# a_15_12# d Gnd nfet w=5 l=2
++  ad=76 pd=54 as=45 ps=28
+M1017 a_42_12# clk a_96_12# Gnd nfet w=3 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_42_12# a_69_12# 1.73fF
+C1 a_15_12# q 0.37fF
+C2 clk q 0.42fF
+C3 a_42_12# a_15_12# 0.99fF
+C4 gnd a_139_12# 0.17fF
+C5 a_42_12# clk 0.80fF
+C6 q vdd 0.42fF
+C7 a_42_12# vdd 0.21fF
+C8 gnd a_69_12# 0.11fF
+C9 a_15_12# a_139_12# 0.99fF
+C10 q a_193_12# 0.92fF
+C11 clk a_139_12# 1.46fF
+C12 a_42_12# d 0.49fF
+C13 gnd a_15_12# 0.04fF
+C14 a_42_12# a_96_12# 0.10fF
+C15 vdd a_139_12# 0.25fF
+C16 a_15_12# a_69_12# 0.72fF
+C17 clk a_69_12# 0.63fF
+C18 a_193_12# a_139_12# 0.10fF
+C19 vdd a_69_12# 0.26fF
+C20 clk a_15_12# 2.54fF
+C21 gnd d 0.04fF
+C22 gnd a_96_12# 0.04fF
+C23 gnd a_193_12# 0.04fF
+C24 a_15_12# vdd 0.26fF
+C25 a_96_12# a_69_12# 0.64fF
+C26 clk vdd 0.39fF
+C27 q a_139_12# 1.02fF
+C28 a_15_12# d 1.08fF
+C29 a_15_12# a_96_12# 0.42fF
+C30 a_15_12# a_193_12# 0.44fF
+C31 gnd q 0.06fF
+C32 clk d 0.30fF
+C33 clk a_96_12# 0.34fF
+C34 clk a_193_12# 0.33fF
+C35 gnd a_42_12# 0.13fF
+C36 d vdd 0.14fF
+C37 a_96_12# vdd 0.03fF
+C38 vdd a_193_12# 0.03fF
+C39 gnd Gnd 0.41fF
+C40 a_193_12# Gnd 0.50fF
+C41 q Gnd 1.83fF
+C42 a_96_12# Gnd 0.50fF
+C43 a_69_12# Gnd 2.31fF
+C44 d Gnd 0.65fF
+C45 a_42_12# Gnd 2.41fF
+C46 a_15_12# Gnd 4.73fF
+C47 clk Gnd 5.11fF
+C48 a_139_12# Gnd 2.43fF
+C49 vdd Gnd 16.84fF

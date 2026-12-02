@@ -1,0 +1,63 @@
+* 4-bit CLA worst-case carry propagation: A=1111 B=0000, C0 toggles
+.include ../lib/180nm.tech
+.include ../lib/cells.lib
+.include ../lib/cla4_pex.sub
+.param SUPPLY=1.8
+VDD vdd 0 {SUPPLY}
+
+Va0 ra0 0 {SUPPLY}
+Vb0 rb0 0 0
+Xdra0a ra0 ra0_b vdd 0 inv_x1
+Xdra0b ra0_b a0 vdd 0 inv_x3
+Xdrb0a rb0 rb0_b vdd 0 inv_x1
+Xdrb0b rb0_b b0 vdd 0 inv_x3
+Va1 ra1 0 {SUPPLY}
+Vb1 rb1 0 0
+Xdra1a ra1 ra1_b vdd 0 inv_x1
+Xdra1b ra1_b a1 vdd 0 inv_x3
+Xdrb1a rb1 rb1_b vdd 0 inv_x1
+Xdrb1b rb1_b b1 vdd 0 inv_x3
+Va2 ra2 0 {SUPPLY}
+Vb2 rb2 0 0
+Xdra2a ra2 ra2_b vdd 0 inv_x1
+Xdra2b ra2_b a2 vdd 0 inv_x3
+Xdrb2a rb2 rb2_b vdd 0 inv_x1
+Xdrb2b rb2_b b2 vdd 0 inv_x3
+Va3 ra3 0 {SUPPLY}
+Vb3 rb3 0 0
+Xdra3a ra3 ra3_b vdd 0 inv_x1
+Xdra3b ra3_b a3 vdd 0 inv_x3
+Xdrb3a rb3 rb3_b vdd 0 inv_x1
+Xdrb3b rb3_b b3 vdd 0 inv_x3
+Vc rc 0 PULSE(0 {SUPPLY} 0.5n 50p 50p 1.5n 3n)
+Xdrca rc rc_b vdd 0 inv_x1
+Xdrcb rc_b cin vdd 0 inv_x3
+Xdut a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout coutb vdd 0 cla4
+Xld0 s0 ld_s0 vdd 0 inv_x2
+Xld1 s1 ld_s1 vdd 0 inv_x2
+Xld2 s2 ld_s2 vdd 0 inv_x2
+Xld3 s3 ld_s3 vdd 0 inv_x2
+Xld4 cout ld_cout vdd 0 inv_x2
+
+.tran 1p 4e-09
+.meas tran tphl_s0 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s0) VAL=0.9 FALL=1
+.meas tran tplh_s0 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s0) VAL=0.9 RISE=1
+.meas tran tphl_s1 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1
+.meas tran tplh_s1 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s1) VAL=0.9 RISE=1
+.meas tran tphl_s2 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1
+.meas tran tplh_s2 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s2) VAL=0.9 RISE=1
+.meas tran tphl_s3 TRIG v(cin) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1
+.meas tran tplh_s3 TRIG v(cin) VAL=0.9 FALL=1 TARG v(s3) VAL=0.9 RISE=1
+.meas tran tplh_cout TRIG v(cin) VAL=0.9 RISE=1 TARG v(cout) VAL=0.9 RISE=1
+.meas tran tphl_cout TRIG v(cin) VAL=0.9 FALL=1 TARG v(cout) VAL=0.9 FALL=1
+.control
+run
+set curplottitle=CVSaiJaswanth-2025102022-Q1-9
+set hcopydevtype=svg
+set color0=white
+set color1=black
+set svg_intopts = ( 1400 920 18 0 1 3 0 )
+hardcopy ng_cla_pex.svg v(cin) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(cout)+10 xlimit 3.000e-10 3.600e-09 title CVSaiJaswanth-2025102022-Q1-9 xlabel time ylabel V
+plot v(cin) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(cout)+10 title CVSaiJaswanth-2025102022-Q1-9
+.endc
+.end
